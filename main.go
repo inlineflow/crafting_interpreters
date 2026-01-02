@@ -19,7 +19,9 @@ func interpreter_error(line int, loc, msg string) {
 }
 
 func run(source string) {
-	fmt.Println("Running Lox code is not implemented yet")
+	scanner := Scanner{source: source}
+	scanner.scanTokens()
+	fmt.Println(scanner.tokens)
 }
 
 func runPrompt() {
@@ -60,6 +62,7 @@ func main() {
 		fmt.Println("Usage: jlox [script]")
 		os.Exit(64)
 	} else if len(args) == 1 {
+		fmt.Println("Running file: ", args[0])
 		runFile(args[0])
 	} else {
 		runPrompt()
